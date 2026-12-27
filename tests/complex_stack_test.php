@@ -329,7 +329,7 @@ class ezcCacheComplexCacheTest extends ezcTestCase
                 array (
                     'memory_storage' =>
                     array (
-                        'id_4' => true,
+                        'id_5' => true,
                         'id_1' => true,
                         'id_6' => true,
                     ),
@@ -389,7 +389,7 @@ class ezcCacheComplexCacheTest extends ezcTestCase
                 array (
                     'memory_storage' =>
                     array (
-                        'id_4' => true,
+                        'id_5' => true,
                         'id_1' => true,
                         'id_6' => true,
                         // 'id_2' => true,
