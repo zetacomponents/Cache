@@ -302,7 +302,7 @@ class ezcCacheStorageFileApcArray extends ezcCacheStorageApc
 
         // Purges the data if it is expired
         if ( $this->properties['options']['ttl'] !== false
-             && $this->calcLifetime( $filename, $useApc ) > $this->properties['options']['ttl'] )
+             && $this->calcLifetime( $filename, $useApc ) == 0 )
         {
             $this->delete( $id, $attributes, false ); // don't search
             return false;
@@ -489,7 +489,7 @@ class ezcCacheStorageFileApcArray extends ezcCacheStorageApc
                     return 1;
                 }
                 return (
-                    ( $lifeTime = ( time() - $dataObj->mtime ) ) > $ttl
+                    ( $lifeTime = ( time() - $dataObj->mtime ) ) < $ttl
                     ? $ttl - $lifeTime 
                     : 0
                 );

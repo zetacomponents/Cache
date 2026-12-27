@@ -92,7 +92,7 @@ class ezcCacheStorageFileApcArrayTest extends ezcCacheStorageTest
         $options = array( 'ttl' => 10 );
         $storage = new ezcCacheStorageFileApcArrayWrapper( $this->getTempDir(), $options );
 
-        foreach ( $this->data as $id => $dataArr )
+        foreach ( $this->testData as $id => $dataArr )
         {
             $storage->store( $id, $dataArr );
 
@@ -125,7 +125,7 @@ class ezcCacheStorageFileApcArrayTest extends ezcCacheStorageTest
         $options = array( 'ttl' => 10 );
         $storage = new ezcCacheStorageFileApcArrayWrapper( $this->getTempDir(), $options );
 
-        foreach ( $this->data as $id => $dataArr )
+        foreach ( $this->testData as $id => $dataArr )
         {
             $attributes = array(
                 'name'      => 'test',
