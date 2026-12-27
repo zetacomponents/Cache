@@ -485,7 +485,7 @@ class ezcCacheStorageApcPlainTest extends ezcCacheStorageTest
         );
 
         $this->assertFalse(
-            $this->readAttribute( $storage, 'lock' ),
+            $this->readLockState( $storage ),
             'Lock stat not correctly initialized'
         );
 
@@ -498,7 +498,7 @@ class ezcCacheStorageApcPlainTest extends ezcCacheStorageTest
         );
 
         $this->assertTrue(
-            $this->readAttribute( $storage, 'lock' ),
+            $this->readLockState( $storage ),
             'Lock stat not correctly switched.'
         );
 
@@ -510,7 +510,7 @@ class ezcCacheStorageApcPlainTest extends ezcCacheStorageTest
         );
 
         $this->assertFalse(
-            $this->readAttribute( $storage, 'lock' ),
+            $this->readLockState( $storage ),
             'Lock stat not correctly initialized'
         );
     }
@@ -542,11 +542,11 @@ class ezcCacheStorageApcPlainTest extends ezcCacheStorageTest
             'Lock key exists.'
         );
         $this->assertFalse(
-            $this->readAttribute( $storage, 'lock' ),
+            $this->readLockState( $storage ),
             'Lock state not correctly initialized'
         );
         $this->assertFalse(
-            $this->readAttribute( $secondStorage, 'lock' ),
+            $this->readLockState( $secondStorage ),
             'Lock state not correctly initialized in second storage'
         );
 
@@ -561,11 +561,11 @@ class ezcCacheStorageApcPlainTest extends ezcCacheStorageTest
             'Lock key not created correctly.'
         );
         $this->assertTrue(
-            $this->readAttribute( $storage, 'lock' ),
+            $this->readLockState( $storage ),
             'Lock stat not correctly switched.'
         );
         $this->assertFalse(
-            $this->readAttribute( $secondStorage, 'lock' ),
+            $this->readLockState( $secondStorage ),
             'Lock state not correctly initialized in second storage'
         );
 
@@ -593,12 +593,12 @@ class ezcCacheStorageApcPlainTest extends ezcCacheStorageTest
         );
         // First storage does not note that its lock disappeared
         $this->assertTrue(
-            $this->readAttribute( $storage, 'lock' ),
+            $this->readLockState( $storage ),
             'Lock state switched unexpectedly.'
         );
         // Second storage now has the lock
         $this->assertTrue(
-            $this->readAttribute( $secondStorage, 'lock' ),
+            $this->readLockState( $secondStorage ),
             'Lock state not correctly initialized in second storage'
         );
 
@@ -610,12 +610,12 @@ class ezcCacheStorageApcPlainTest extends ezcCacheStorageTest
         );
         // First storage does not note that its lock disappeared and was not unlocked
         $this->assertTrue(
-            $this->readAttribute( $storage, 'lock' ),
+            $this->readLockState( $storage ),
             'Lock state switched unexpectedly.'
         );
         // Second storage released the lock
         $this->assertFalse(
-            $this->readAttribute( $secondStorage, 'lock' ),
+            $this->readLockState( $secondStorage ),
             'Lock state not correctly initialized in second storage'
         );
     }

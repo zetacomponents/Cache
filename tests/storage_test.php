@@ -108,6 +108,26 @@ abstract class ezcCacheStorageTest extends ezcTestCase
     }
 
     /**
+     * Returns the value of the private $lock property of a memory storage.
+     *
+     * The property belongs to ezcCacheStorageMemory, so it is not visible when
+     * reflecting on the classes that inherit from it.
+     *
+     * @param ezcCacheStorageMemory $storage
+     * @return bool
+     */
+    protected function readLockState( ezcCacheStorageMemory $storage )
+    {
+        $property = new ReflectionProperty( 'ezcCacheStorageMemory', 'lock' );
+        if ( version_compare( PHP_VERSION, '8.1', '<' ) )
+        {
+            $property->setAccessible( true );
+        }
+
+        return $property->getValue( $storage );
+    }
+
+    /**
      * testStoreSuccessWithoutAttributes
      *
      * @access public
